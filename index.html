@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trend-Trove</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="icon" href="logo.jpg" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+
+    <body>
+     <style>
+    /* Splash screen styles */
+    #splash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #121212;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1s ease;
+    }
+    #splash img {
+      width: 120px;
+      animation: zoom 1.0s ease-in-out infinite alternate;
+    }
+    @keyframes zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+    #splash.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #main { display: none; }
+  </style>
+</head>
+<body>
+  <!-- 🔹 Splash Screen -->
+  <div id="splash">
+    <img src="logo.jpg" alt="K-Learn Logo">
+  </div>
+
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">Trend<span style="color: var(--secondary-color)"> Trove</span></span>
+            </div>
+
+            <!-- Hamburger -->
+            <input type="checkbox" id="menu-toggle" />
+            <label for="menu-toggle" class="menu-icon">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="#">All</a></li>
+                <li><a class="nav-link" href="#">Men</a></li>
+                <li><a class="nav-link" href="#">Women</a></li>
+                <li><a class="nav-link" href="#">Kids</a></li>
+                <li><a class="nav-link" href="#">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Search..." />
+                    <i class="fas fa-search"></i>
+                </div>
+                <a href="#" class="cart-icon"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </header>
+
+
+
+
+     <!-- all your other sections (courses, instructors, footer etc) -->
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      const splash = document.getElementById("splash");
+      const main = document.getElementById("main");
+
+      setTimeout(() => {
+        splash.classList.add("hidden");
+        setTimeout(() => {
+          splash.style.display = "none";
+          main.style.display = "block";
+        }, 1000); // matches transition duration
+      }, 2000); // splash duration
+    });
+  </script>
+
+
+
+
+    <main>
+        <!-- Hero Section -->
+        <section id="Shop" class="hero-section">
+            <div class="section-content">
+                <h2 class="title">Feel the Aura of Fashion</h2>
+                <h3 class="subtitle">Wear the Trend, Live the Aura!</h3>
+                <div class="description">
+                    <p>Fashion that speaks your vibe</p>
+                    <p>🛍️ Latest streetwear & chic styles</p>
+                    <p>🚚 Shipping worldwide</p>
+                </div>
+                <button class="btn-order-now">Order Now</button>
+            </div>
+        </section>
+
+        <!-- brands container -->
+
+        <section class="brand-slider">
+            <div class="brands">
+                <div class="brand-item"><img src="nike.jpg" alt="Nike" /></div>
+                <div class="brand-item"><img src="Adidas.jpg" alt="Adidas" /></div>
+                <div class="brand-item"><img src="puma.jpg" alt="Puma" /></div>
+                <div class="brand-item"><img src="zara.jpg" alt="Zara" /></div>
+                <div class="brand-item"><img src="h&m.jpg" alt="H&M" /></div>
+                <div class="brand-item"><img src="levis.jpg" alt="Levi's" /></div>
+                <div class="brand-item"><img src="allensolly.jpg" alt="Supreme" /></div>
+                <div class="brand-item"><img src="jackandjones.jpg" alt="Under Armour" /></div>
+                <div class="brand-item"><img src="lee.jpg" alt="Uniqlo" /></div>
+                <div class="brand-item"><img src="parx.jpg" alt="Champion" /></div>
+                <!-- Repeat for infinite effect -->
+                <div class="brand-item"><img src="nike.jpg" alt="Nike" /></div>
+                <div class="brand-item"><img src="Adidas.jpg" alt="Adidas" /></div>
+                <div class="brand-item"><img src="puma.jpg" alt="Puma" /></div>
+                <div class="brand-item"><img src="zara.jpg" alt="Zara" /></div>
+                <div class="brand-item"><img src="h&m.jpg" alt="H&M" /></div>
+                <div class="brand-item"><img src="levis.jpg" alt="Levi's" /></div>
+                <div class="brand-item"><img src="allensolly.jpg" alt="Supreme" /></div>
+                <div class="brand-item"><img src="jackandjones.jpg" alt="Under Armour" /></div>
+                <div class="brand-item"><img src="lee.jpg" alt="Uniqlo" /></div>
+                <div class="brand-item"><img src="parx.jpg" alt="Champion" /></div>
+            </div>
+        </section>
+
+        <!-- Category Section -->
+        <section class="category-section">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="streatwear.jpg" alt="Streetwear" />
+                    <h3>Streetwear</h3>
+                    <p class="category-tagline">Unleash Your Street Vibe</p>
+                    <button class="explore-btn">Explore Now</button>
+                </div>
+                <div class="category-card">
+                    <img src="formal.jpg" alt="Formal" />
+                    <h3>Formal</h3>
+                    <p class="category-tagline">Dress Sharp, Stay Ahead</p>
+                    <button class="explore-btn">Explore Now</button>
+                </div>
+                <div class="category-card">
+                    <img src="accessories.jpg" alt="Accessories" />
+                    <h3>Accessories</h3>
+                    <p class="category-tagline">Details Define Style</p>
+                    <button class="explore-btn">Explore Now</button>
+                </div>
+                <div class="category-card">
+                    <img src="casual.jpg" alt="Casual" />
+                    <h3>Casual</h3>
+                    <p class="category-tagline">Comfort Meets Fashion</p>
+                    <button class="explore-btn">Explore Now</button>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Featured Section -->
+        <section class="featured-section">
+            <div class="section-title">
+                <h2>Trending Now</h2>
+                <p>Hot picks curated just for you 🔥</p>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="t-shirt.jpg" alt="Product 1" />
+                    <h3>Urban Street Tee</h3>
+                    <p class="price">₹1049</p>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="denim.jpg" alt="Product 2" />
+                    <h3>Denim Vibe Jacket</h3>
+                    <p class="price">₹1,999</p>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="womenpant.jpg" alt="Product 3" />
+                    <h3>High Rise Jeans</h3>
+                    <p class="price">₹1,999</p>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section class="new-arrivals-section">
+            <h2 class="section-title">New Arrivals</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="vibetshirt.jpg" alt="New Arrival 1" />
+                    <h3>Fresh Vibe Tee</h3>
+                    <p class="price">₹1249</p>
+                    <button class="btn-buy">Shop Now</button>
+                </div>
+                <div class="product-card">
+                    <img src="hoodie.jpg" alt="New Arrival 2" />
+                    <h3>Urban Hoodie</h3>
+                    <p class="price">₹1499</p>
+                    <button class="btn-buy">Shop Now</button>
+                </div>
+                <div class="product-card">
+                    <img src="sneakers.jpg" alt="New Arrival 3" />
+                    <h3>Casual Sneakers</h3>
+                    <p class="price">₹9999</p>
+                    <button class="btn-buy">Shop Now</button>
+                </div>
+                <div class="product-card">
+                    <img src="cap.jpg" alt="New Arrival 4" />
+                    <h3>Classic Cap</h3>
+                    <p class="price">₹399</p>
+                    <button class="btn-buy">Shop Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kids Section -->
+        <section class="kids-section">
+            <h2 class="section-title">Kids Collection</h2>
+            <div class="kids-grid">
+                <div class="kids-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="kids tshirt.jpg" alt="Kids Product 1" />
+                            <h3>Kids T-Shirt</h3>
+                            <p class="price">₹249</p>
+                        </div>
+                        <div class="card-back">
+                            <p>Comfortable and colorful kids T-Shirt made with 100% cotton.</p>
+                            <button class="btn-buy">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kids-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="kids shoe.jpg" alt="Kids Product 2" />
+                            <h3>Kids Shoes</h3>
+                            <p class="price">₹399</p>
+                        </div>
+                        <div class="card-back">
+                            <p>Durable and stylish shoes perfect for kids' outdoor activities.</p>
+                            <button class="btn-buy">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kids-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="kids bag.jpg" alt="Kids Product 3" />
+                            <h3>Kids Backpack</h3>
+                            <p class="price">₹499</p>
+                        </div>
+                        <div class="card-back">
+                            <p>Spacious and lightweight backpack ideal for school and travel.</p>
+                            <button class="btn-buy">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2 class="section-title">Hear From Our Happy Customers!!</h2>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <img src="p1.jpg" alt="User 1" class="user-img" />
+                    <h3 class="user-name">Rajinikanth</h3>
+                    <p class="user-feedback">"Amazing quality and quick delivery! Highly recommend."</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="p2.jpg" alt="User 2" class="user-img" />
+                    <h3 class="user-name">chiranjeevi</h3>
+                    <p class="user-feedback">"Great customer service and very comfortable products."</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="p3.jpg" alt="User 3" class="user-img" />
+                    <h3 class="user-name">Srilella</h3>
+                    <p class="user-feedback">"Loved the kids collection, very vibrant and durable."</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="p4.jpg" alt="User 4" class="user-img" />
+                    <h3 class="user-name">Vijay Deverakonda</h3>
+                    <p class="user-feedback">"The designs are trendy and the quality is top-notch."</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="p5.jpg" alt="User 5" class="user-img" />
+                    <h3 class="user-name">Rashimika M.</h3>
+                    <p class="user-feedback">"Excellent customer support and fast shipping."</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="p6.jpg" alt="User 6" class="user-img" />
+                    <h3 class="user-name">Mahesh Babu</h3>
+                    <p class="user-feedback">"My kids love the clothes, very soft and colorful."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <h2 class="section-title">Stay in the Loop</h2>
+            <p>Subscribe to our newsletter and get exclusive deals & updates.</p>
+            <form class="newsletter-form" action="#" method="post">
+                <input type="email" name="email" placeholder="Enter your email" required />
+                <button type="submit" class="button">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <p>Trend-Trove is your go-to place for the latest fashion trends, delivered right to your door.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Trend-Trove. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+
+</html>
