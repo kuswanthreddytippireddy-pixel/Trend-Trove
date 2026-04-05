@@ -76,6 +76,7 @@
                     <i class="fas fa-search"></i>
                 </div>
                 <a href="#" class="cart-icon"><i class="fas fa-shopping-bag"></i></a>
+                <a href="#" class="cart-icon"> 🛒 <span id="cart-count">0</span></a>
             </div>
         </div>
     </header>
@@ -115,7 +116,7 @@
                     <p>🛍️ Latest streetwear & chic styles</p>
                     <p>🚚 Shipping worldwide</p>
                 </div>
-                <button class="btn-order-now">Order Now</button>
+                <button class="btn-buy" onclick="addToCart('Urban Street Tee', 1049)">Buy Now</button>
             </div>
         </section>
 
@@ -386,6 +387,251 @@
         </div>
     </footer>
 
+
+<!-- ============================================================
+     TREND-TROVE AI CHATBOT WIDGET — Already integrated for you!
+     ============================================================ -->
+
+<style>
+  #chat-fab {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 58px;
+    height: 58px;
+    background: #de063c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(222,6,60,0.4);
+    z-index: 9999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+  }
+  #chat-fab:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(222,6,60,0.5); }
+  #chat-fab svg { width: 26px; height: 26px; fill: white; }
+
+  #chat-window {
+    position: fixed;
+    bottom: 100px;
+    right: 28px;
+    width: 340px;
+    max-height: 520px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+  }
+  #chat-window.open { display: flex; }
+
+  #chat-header {
+    background: #de063c;
+    color: white;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #chat-header .avatar {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  #chat-header .info .name { font-weight: 600; font-size: 0.95rem; }
+  #chat-header .info .status {
+    font-size: 0.75rem; opacity: 0.85;
+    display: flex; align-items: center; gap: 4px;
+  }
+  #chat-header .info .status::before {
+    content: ''; width: 7px; height: 7px;
+    background: #4ade80; border-radius: 50%; display: inline-block;
+  }
+  #chat-close { margin-left: auto; background: none; border: none; color: white; font-size: 1.3rem; cursor: pointer; line-height: 1; }
+
+  #chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f9f9f9;
+  }
+  .msg { max-width: 82%; padding: 9px 13px; border-radius: 14px; font-size: 0.88rem; line-height: 1.45; word-break: break-word; }
+  .msg.bot { background: #fff; border: 1px solid #e8e8e8; align-self: flex-start; border-bottom-left-radius: 4px; color: #222; }
+  .msg.user { background: #de063c; color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg.typing { color: #999; font-style: italic; }
+
+  #quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 14px 2px; background: #f9f9f9; }
+  .chip { background: #fff; border: 1px solid #de063c; color: #de063c; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; cursor: pointer; font-family: 'Poppins', sans-serif; transition: background 0.2s; }
+  .chip:hover { background: #de063c; color: #fff; }
+
+  #chat-input-area { display: flex; padding: 10px 12px; gap: 8px; background: #fff; border-top: 1px solid #eee; }
+  #chat-input { flex: 1; border: 1px solid #ddd; border-radius: 22px; padding: 8px 14px; font-size: 0.88rem; font-family: 'Poppins', sans-serif; outline: none; transition: border-color 0.2s; }
+  #chat-input:focus { border-color: #de063c; }
+  #chat-send { background: #de063c; border: none; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0; }
+  #chat-send:hover { background: #c0165a; }
+  #chat-send svg { width: 17px; height: 17px; fill: white; }
+
+  @media (max-width: 400px) { #chat-window { width: calc(100vw - 20px); right: 10px; } }
+</style>
+
+<button id="chat-fab" aria-label="Open chat support" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+</button>
+
+<div id="chat-window">
+  <div id="chat-header">
+    <div class="avatar">👗</div>
+    <div class="info">
+      <div class="name">Treva — Trend-Trove</div>
+      <div class="status">Online now</div>
+    </div>
+    <button id="chat-close" onclick="toggleChat()" aria-label="Close chat">✕</button>
+  </div>
+  <div id="chat-messages"></div>
+  <div id="quick-replies">
+    <span class="chip" onclick="sendChip(this)">Track my order</span>
+    <span class="chip" onclick="sendChip(this)">Return policy</span>
+    <span class="chip" onclick="sendChip(this)">Kids collection</span>
+    <span class="chip" onclick="sendChip(this)">Shipping info</span>
+  </div>
+  <div id="chat-input-area">
+    <input id="chat-input" type="text" placeholder="Ask me anything..."
+           onkeydown="if(event.key==='Enter') sendMessage()" />
+    <button id="chat-send" onclick="sendMessage()" aria-label="Send">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const CHAT_API = 'http://localhost:8080/api/chat';
+  let chatOpened = false;
+
+  function toggleChat() {
+    const win = document.getElementById('chat-window');
+    win.classList.toggle('open');
+    if (!chatOpened && win.classList.contains('open')) {
+      chatOpened = true;
+      addBotMessage("Hi! 👋 I'm Treva, your Trend-Trove style assistant. How can I help you today?");
+    }
+    if (win.classList.contains('open')) document.getElementById('chat-input').focus();
+  }
+
+  function addBotMessage(text) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  function addUserMessage(text) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'msg user';
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function showTyping() {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'msg bot typing';
+    div.id = 'typing-indicator';
+    div.textContent = 'Treva is typing…';
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typing-indicator');
+    if (t) t.remove();
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    addUserMessage(text);
+    showTyping();
+    try {
+      const res = await fetch(CHAT_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      removeTyping();
+      addBotMessage(data.reply || 'Sorry, something went wrong. Please try again!');
+    } catch (err) {
+      removeTyping();
+      addBotMessage("Hmm, I can't reach the server right now. Please try again shortly! 😊");
+    }
+  }
+
+  function sendChip(chip) {
+    document.getElementById('chat-input').value = chip.textContent;
+    sendMessage();
+  }
+</script>
+<!-- ============================================================
+     END OF CHATBOT WIDGET
+     ============================================================ -->
+
 </body>
 
 </html>
+<script>
+fetch("http://localhost:8080/api/products")
+.then(res => res.json())
+.then(data => {
+    let container = document.querySelector(".product-grid");
+    container.innerHTML = "";
+
+    data.forEach(p => {
+        container.innerHTML += `
+        <div class="product-card">
+            <img src="${p.image}" />
+            <h3>${p.name}</h3>
+            <p class="price">₹${p.price}</p>
+            <button class="btn-buy">Buy Now</button>
+        </div>
+        `;
+    });
+});
+</script>
+<script>
+let cart = []; // store items
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    alert(name + " added to cart ✅");
+    console.log(cart);
+}
+</script>
+<script>
+function showCart() {
+    let list = document.getElementById("cart-list");
+    list.innerHTML = "";
+
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = item.name + " - ₹" + item.price;
+        list.appendChild(li);
+    });
+}
+</script>
